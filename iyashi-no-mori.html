@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>癒しの森 | 信濃町で、深呼吸する旅</title>
+  <style>
+    :root {
+      --forest: #2f5d46;
+      --leaf: #6f9b72;
+      --moss: #dce9d8;
+      --mist: #f6f8f2;
+      --sun: #f3d99b;
+      --soil: #725f47;
+      --ink: #25342c;
+      --white: #ffffff;
+      --shadow: 0 18px 45px rgba(39, 71, 52, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.8;
+      background: linear-gradient(180deg, #f7faf3 0%, #edf5ec 48%, #fbfaf3 100%);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .top-image {
+      width: 100%;
+      max-height: 44vh;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 72vh;
+      display: grid;
+      align-items: end;
+      padding: 8vw 6vw;
+      color: var(--white);
+      background:
+        linear-gradient(180deg, rgba(22, 42, 30, 0.08), rgba(18, 45, 29, 0.82)),
+        url("画像ファイル/夜の森へ.jpg") center / cover;
+    }
+
+    .hero-inner {
+      width: min(960px, 100%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0 0 1rem;
+      padding: 0.38rem 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      font-size: clamp(0.78rem, 1.5vw, 0.92rem);
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.25rem, 8vw, 5.8rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 1.35rem 0 0;
+      font-size: clamp(1rem, 2.2vw, 1.28rem);
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      gap: 0.7rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 0.8rem 1rem;
+      background: rgba(246, 248, 242, 0.92);
+      border-bottom: 1px solid rgba(47, 93, 70, 0.14);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav a {
+      padding: 0.45rem 0.82rem;
+      border-radius: 999px;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    section {
+      padding: clamp(3.5rem, 7vw, 6rem) 6vw;
+    }
+
+    .section-inner {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(1.5rem, 4vw, 3.2rem);
+      align-items: center;
+    }
+
+    .section-label {
+      margin: 0 0 0.5rem;
+      color: var(--leaf);
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      color: var(--forest);
+      font-size: clamp(1.75rem, 4vw, 3.1rem);
+      line-height: 1.22;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    h3 {
+      margin: 0 0 0.5rem;
+      color: var(--forest);
+      font-size: 1.18rem;
+      line-height: 1.45;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .soft-panel {
+      padding: clamp(1.4rem, 3vw, 2.2rem);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: var(--shadow);
+    }
+
+    .photo {
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .photo img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .about-photo {
+      margin-top: 1.4rem;
+    }
+
+    .about-photo img {
+      aspect-ratio: 47 / 10;
+      object-fit: contain;
+      background: #eef5e8;
+      padding: 0.5rem;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .fact {
+      min-height: 126px;
+      padding: 1.15rem;
+      border-radius: 8px;
+      background: var(--moss);
+    }
+
+    .fact strong {
+      display: block;
+      color: var(--forest);
+      font-size: 1.45rem;
+      line-height: 1.2;
+    }
+
+    .programs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .program-note {
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--leaf);
+      border-radius: 8px;
+      background: rgba(220, 233, 216, 0.72);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      overflow: hidden;
+      min-height: 100%;
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: 0 14px 32px rgba(39, 71, 52, 0.12);
+    }
+
+    .card img {
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1.15rem;
+    }
+
+    .card-body p {
+      font-size: 0.95rem;
+    }
+
+    .band {
+      background: linear-gradient(135deg, rgba(47, 93, 70, 0.92), rgba(111, 155, 114, 0.9));
+      color: var(--white);
+    }
+
+    .band h2,
+    .band h3 {
+      color: var(--white);
+    }
+
+    .band .section-label {
+      color: var(--sun);
+    }
+
+    .trainer {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: center;
+    }
+
+    .trainer .soft-panel {
+      color: var(--ink);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .step {
+      min-height: 184px;
+      padding: 1rem;
+      border-left: 4px solid var(--leaf);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .stay-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: center;
+      padding: clamp(1.5rem, 4vw, 2.6rem);
+      border-radius: 8px;
+      background: #fffaf0;
+      box-shadow: var(--shadow);
+    }
+
+    .contact .mail {
+      display: inline-flex;
+      width: fit-content;
+      margin-top: 1rem;
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      background: var(--forest);
+      color: var(--white);
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      padding: 2rem 6vw;
+      color: rgba(37, 52, 44, 0.78);
+      text-align: center;
+      font-size: 0.9rem;
+      background: #e7f0e2;
+    }
+
+    @media (max-width: 880px) {
+      .lead-grid,
+      .trainer,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .programs,
+      .timeline,
+      .facts {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .top-image {
+        max-height: 32vh;
+      }
+
+      .hero {
+        min-height: 66vh;
+        padding: 6rem 5vw 3.5rem;
+      }
+
+      .nav {
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+      }
+
+      .nav a {
+        flex: 0 0 auto;
+      }
+
+      section {
+        padding-left: 5vw;
+        padding-right: 5vw;
+      }
+
+      .programs,
+      .timeline,
+      .facts,
+      .stay-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <img class="top-image" src="画像ファイル/癒しの森ヘッダー.png" alt="癒しの森のヘッダー画像">
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">長野県信濃町・国立公園の森へ</p>
+      <h1>癒しの森</h1>
+      <p>予定を詰め込む旅ではなく、心と身体をほどくための森時間。科学的に「癒し」効果が確認された森で、深呼吸からはじまる一日を過ごせます。</p>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="ページ内ナビゲーション">
+    <a href="#about">森林セラピー</a>
+    <a href="#trainer">森の案内人</a>
+    <a href="#program">体験</a>
+    <a href="#stay">宿</a>
+    <a href="#contact">お問い合わせ</a>
+  </nav>
+
+  <main>
+    <section id="about">
+      <div class="section-inner lead-grid">
+        <div>
+          <p class="section-label">FOREST THERAPY</p>
+          <h2>全国24か所に認定された、安心して森林浴を楽しめる森。</h2>
+          <p>森林セラピーとは、「森林浴」の効果を科学的に解明し、こころと身体の健康に活かそうという試みです。産・官・学が連携して発足した森林セラピー研究会では、「癒し」効果の高い森の調査や、森林の活用方法の研究が進められています。</p>
+          <div class="facts">
+            <div class="fact">
+              <strong>科学</strong>
+              <span>森の癒し効果を調査・研究。</span>
+            </div>
+            <div class="fact">
+              <strong>24</strong>
+              <span>実験で効果が確認された全国の認定地。</span>
+            </div>
+            <div class="fact">
+              <strong>安心</strong>
+              <span>森林浴を楽しめる森として活用。</span>
+            </div>
+          </div>
+          <figure class="photo about-photo">
+            <img src="画像ファイル/森の力が心と身体を癒す.png" alt="森の力が心と身体を癒すイメージ">
+          </figure>
+        </div>
+        <figure class="photo">
+          <img src="画像ファイル/森林セラピーとは.jpg" alt="森林セラピーのイメージ">
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" id="trainer">
+      <div class="section-inner trainer">
+        <figure class="photo">
+          <img src="画像ファイル/森林メディカルトレーナーとは.png" alt="森林メディカルトレーナーの紹介画像">
+        </figure>
+        <div>
+          <p class="section-label">GUIDED BY LOCAL EXPERTS</p>
+          <h2>森に詳しい人と入ると、癒しの深さが変わる。</h2>
+          <div class="soft-panel">
+            <p>信濃町認定の森林メディカルトレーナーが、森林療法や信濃町独自の療法を通して、お客様の癒しと健康をサポートします。アロマセラピストなど様々なインストラクター資格を持つトレーナーもおり、日本赤十字社の救急法救急員の資格も有しているため、森で万が一の際にも安心です。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="program">
+      <div class="section-inner">
+        <p class="section-label">CHOOSE YOUR FOREST TIME</p>
+        <h2>スマホを置いて、五感で選ぶ体験。</h2>
+        <p>信濃町の森では、歩く、呼吸する、香りを感じる、静かに過ごすなど、気分に合わせて自然と向き合えます。予約時や前日のアセスメントで相談すると、季節の花の群落地へ案内してもらえる場合もあります。</p>
+
+        <div class="programs">
+          <article class="card">
+            <img src="画像ファイル/丹田式呼吸法.jpg" alt="丹田式呼吸法">
+            <div class="card-body">
+              <h3>まずは、身体をゆるめる</h3>
+              <p>丹田式呼吸法で酸素を取り入れ、水療法、調和療法、植物療法、爪もみ療法などを通して、森の中で心身を整えます。</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="画像ファイル/自然観察.jpg" alt="自然観察">
+            <div class="card-body">
+              <h3>森を歩いて、気づく</h3>
+              <p>自然観察のプロと歩いたり、心拍数に気を配るノルディックウォーキングで、季節の植物や森の変化を味わえます。</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="画像ファイル/森がカウンセリング.jpg" alt="森がカウンセリング">
+            <div class="card-body">
+              <h3>静かな場所で、休む</h3>
+              <p>気に入った場所で過ごす森のカウンセリング、夜の森、香りの抽出、陶芸、笛作り、ソバ打ちなども選べます。</p>
+            </div>
+          </article>
+        </div>
+        <p class="program-note">細かな体験内容は、予約時や前日のアセスメントで相談できます。最初から全部を選ぶ必要はありません。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner">
+        <p class="section-label">A DAY IN THE FOREST</p>
+        <h2>短い滞在でも、身体に残るリズムを持ち帰る。</h2>
+        <div class="timeline">
+          <div class="step">
+            <h3>01 深呼吸</h3>
+            <p>丹田式呼吸法で、森の空気をゆっくり取り入れる。</p>
+          </div>
+          <div class="step">
+            <h3>02 歩く</h3>
+            <p>自然観察やノルディックウォーキングで、森の変化に気づく。</p>
+          </div>
+          <div class="step">
+            <h3>03 休む</h3>
+            <p>気に入った場所で静かに過ごし、心を落ち着ける。</p>
+          </div>
+          <div class="step">
+            <h3>04 持ち帰る</h3>
+            <p>呼吸法や爪もみ療法など、日頃の暮らしに活かせる習慣を知る。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stay">
+      <div class="section-inner">
+        <div class="lead-grid">
+          <div>
+            <p class="section-label">STAY AND RECOVER</p>
+            <h2>眠れる夜まで、森の体験にする。</h2>
+            <p>癒しの森の宿では、静かな環境のもとで蒸気芳香浴やハーブティー、薬草茶を提供しています。食事には信濃町産の米や野菜、山菜、キノコ、薬草、郷土食材をできる限り採りたてで使用し、アレルギーや各症状に合わせた配慮も行います。</p>
+          </div>
+          <figure class="photo">
+            <img src="画像ファイル/癒しの宿.jpg" alt="癒しの森の宿">
+          </figure>
+        </div>
+
+        <div class="stay-grid">
+          <article class="card">
+            <img src="画像ファイル/蒸気芳香浴.jpg" alt="蒸気芳香浴">
+            <div class="card-body">
+              <h3>蒸気芳香浴</h3>
+              <p>エッセンシャルオイルを使った療法を、宿のオーナーや森林メディカルトレーナーが安全に配慮しながら行います。</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="画像ファイル/睡眠.jpg" alt="睡眠">
+            <div class="card-body">
+              <h3>睡眠</h3>
+              <p>質の良い睡眠には、静かな環境とリラックスした状態が大切です。朝日を浴びることで、夜に眠くなるリズムも整えやすくなります。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-inner contact">
+        <figure class="photo">
+          <img src="画像ファイル/お問い合わせ.png" alt="お問い合わせ">
+        </figure>
+        <div>
+          <p class="section-label">CONTACT</p>
+          <h2>森で過ごす時間を、相談して決める。</h2>
+          <p>お弁当、トレッキング、アロマ、ヨガ、クラフト、マッサージ等の体験メニューもあります。企業研修や団体向けプログラムも利用できます。希望がある場合は、お問い合わせの際に伝えてください。</p>
+          <a class="mail" href="mailto:shinanomachi.wlc@gmail.com">shinanomachi.wlc@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>「癒しの森」「信濃町森林療法研究会ひとときの会」マーク、「森林メディカルトレーナー」は信濃町の登録商標です。</p>
+    <p>医師によるサポート体制は整っていますが、森林セラピー前後の問診や同行を行うものではありません。</p>
+  </footer>
+</body>
+</html>
